@@ -4,6 +4,24 @@ Front en React de **NutriCoach**, una plataforma de nutrición y entrenamiento c
 
 Proyecto del **Obligatorio de Desarrollo Full Stack** (Universidad ORT Uruguay).
 
+## Capturas
+
+| Login | Dashboard del cliente |
+|---|---|
+| ![Login](docs/screenshots/01-login.jpg) | ![Dashboard del cliente](docs/screenshots/02-dashboard-cliente.png) |
+
+| Nueva receta (búsqueda en USDA e IA) | Mis recetas |
+|---|---|
+| ![Nueva receta](docs/screenshots/03-nueva-receta.png) | ![Mis recetas](docs/screenshots/04-mis-recetas.png) |
+
+| Rutinas del cliente | Detalle de una rutina |
+|---|---|
+| ![Mis rutinas](docs/screenshots/05-mis-rutinas.png) | ![Detalle de rutina](docs/screenshots/06-detalle-rutina.png) |
+
+| Clientes del entrenador | Ejercicios (admin) |
+|---|---|
+| ![Mis clientes](docs/screenshots/07-mis-clientes.png) | ![Ejercicios del admin](docs/screenshots/08-admin-ejercicios.png) |
+
 ## Stack
 
 - **React 19 + Vite**
