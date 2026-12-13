@@ -1,0 +1,80 @@
+# NutriCoach · Web
+
+Front en React de **NutriCoach**, una plataforma de nutrición y entrenamiento con tres roles: **clientes**, **entrenadores** y **administradores**. Consume la API del repo `nutricoach-api`.
+
+Proyecto del **Obligatorio de Desarrollo Full Stack** (Universidad ORT Uruguay).
+
+## Stack
+
+- **React 19 + Vite**
+- **Redux Toolkit + react-redux** para el estado global
+- **react-router** para el ruteo, con rutas protegidas por rol
+- **react-hook-form + Joi** para los formularios y sus validaciones
+- **axios**, con una instancia y un interceptor que agrega el token
+- **chart.js + react-chartjs-2** para los gráficos
+- **react-toastify** para las notificaciones
+- CSS propio, sin frameworks de UI
+
+## Funcionalidades
+
+**Todos**
+- Registro (con repetir contraseña y login automático) y login. Los botones quedan deshabilitados hasta completar los campos y los errores se muestran en la UI.
+- La sesión se recupera al recargar la página y se cierra sola si el token vence.
+
+**Cliente**
+- Dashboard con gráfico de macros de sus recetas.
+- Recetas: listado con filtros y paginación, edición inline y borrado.
+- Nueva receta buscando alimentos en la base del USDA, con macros calculados según la cantidad.
+- Recetas generadas con IA a partir de un objetivo.
+- Informe de uso según el plan (plus: porcentaje sobre 4 recetas manuales; premium: cantidad) y cambio a premium.
+- Listado de entrenadores y contratación.
+- Sus rutinas asignadas.
+
+**Entrenador**
+- Dashboard con gráfico de clientes por plan.
+- Mis clientes, creación de rutinas con ejercicios, series y repeticiones, y detalle de cada rutina.
+- Perfil con foto y precio.
+
+**Admin**
+- ABM de categorías y de ejercicios (con imagen).
+- Alta de usuarios con cualquier rol.
+
+## Estructura
+
+```
+src/
+├── components/   # componentes reutilizables
+├── config/       # instancia de axios, errores, constantes
+├── features/     # slices de Redux
+├── hooks/
+├── pages/        # una por ruta
+├── store/
+├── validators/   # esquemas Joi de los formularios
+├── App.jsx       # rutas
+└── main.jsx
+```
+
+## Correrlo en local
+
+Requisitos: Node 20+.
+
+```bash
+npm install
+npm run dev
+```
+
+Queda en `http://localhost:5173`.
+
+Por defecto apunta a la API desplegada en Vercel. Para usar un back local, cambiá `baseURL` en [`src/config/api.config.js`](src/config/api.config.js) por `http://localhost:3000/v1`.
+
+### Otros scripts
+
+```bash
+npm run build     # build de producción en dist/
+npm run preview   # sirve el build
+npm run lint      # ESLint
+```
+
+## Deploy
+
+Está pensado para Vercel. `vercel.json` redirige todas las rutas a `index.html` para que funcione el ruteo del lado del cliente.

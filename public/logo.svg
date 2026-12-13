@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Logo de NutriCoach">
+  <!-- Cuadrado menta redondeado: se lee bien en 24 px y como favicon -->
+  <rect width="48" height="48" rx="12" fill="#3ddc97"/>
+  <!-- Hoja (nutricion) girada 45 grados -->
+  <g transform="translate(24 24) rotate(-45) scale(.9) translate(-24 -24)">
+    <path d="M6 24 C12 6 30 6 42 24 C30 42 12 42 6 24 Z" fill="#06231a"/>
+    <!-- Mancuerna (entrenamiento) sobre el eje de la hoja -->
+    <path d="M14 24 H34" stroke="#3ddc97" stroke-width="3.2" stroke-linecap="round"/>
+    <rect x="12.5" y="16.5" width="5" height="15" rx="2" fill="#3ddc97"/>
+    <rect x="30.5" y="16.5" width="5" height="15" rx="2" fill="#3ddc97"/>
+  </g>
+</svg>

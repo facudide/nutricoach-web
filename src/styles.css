@@ -1,0 +1,480 @@
+/* =========================================================
+   NutriCoach – hoja de estilos compartida (tema oscuro)
+   Idea: el color solo significa algo. Los macros tienen un color
+   fijo en toda la app (proteína azul, carbos amarillo, grasas verde,
+   calorías tinta). Todo lo demás es tinta clara sobre gris azulado
+   oscuro, con el verde menta (--accent) como único acento.
+   ========================================================= */
+
+:root {
+  color-scheme: dark; /* select, scrollbars y date inputs nativos también en oscuro */
+
+  /* Paleta de NutriCoach: es la única fuente de los colores de marca */
+  --bg-primary: #0D141B;
+  --bg-secondary: #101820;
+  --color-primary: #20D69A;
+  --color-primary-dark: #126B50;
+  --color-primary-hover: #42E6AC;
+  --text-primary: #F5F7FA;
+  --text-secondary: #9CAABD;
+  --border-color: #344454;
+
+  /* Nombres que usa el resto de la hoja, apuntando a la paleta.
+     Los tres --line son el mismo gris pizarra: la paleta tiene un solo color de bordes. */
+  --paper: var(--bg-primary);
+  --surface: var(--bg-secondary);
+  --ink: var(--text-primary);
+  --ink-soft: var(--text-secondary);
+  --line: var(--border-color);
+  --line-strong: var(--border-color);
+  --line-soft: var(--border-color);
+
+  --accent: var(--color-primary);
+  --accent-hover: var(--color-primary-hover);
+  --accent-ink: #06231a; /* texto sobre fondo --accent */
+
+  /* macros: colores fijos en toda la app */
+  --protein: #2563c9;
+  --carbs: #f0b400;
+  --fat: #2e9e5b;
+
+  --error: #ff8a80;
+  --error-bg: #3a1c1f;
+  --error-ink: #ffd2cd;
+
+  /* San Francisco en Apple, Inter en el resto */
+  --font-body: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-body);
+
+  --surface-raised: color-mix(in oklab, var(--bg-secondary), var(--text-primary) 5%);
+
+  --r-panel: 12px;
+  --r-control: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--font-body);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+h1 { font-size: 2.4rem; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.3rem; }
+
+p { margin: 0; }
+a { color: var(--ink); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.muted { color: var(--ink-soft); }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Marca ---------- */
+.brand {
+  display: inline-flex; align-items: center; gap: .55rem;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.7rem;
+  color: inherit; text-decoration: none;
+}
+.brand-logo { height: 2.2rem; width: auto; } /* el logo es más ancho que alto: se fija el alto y el ancho sale solo */
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  font: 600 .95rem/1 var(--font-body);
+  padding: .8rem 1.2rem; border-radius: var(--r-control);
+  border: 1.5px solid var(--accent); background: var(--accent); color: var(--accent-ink);
+  cursor: pointer; text-decoration: none; transition: background .15s;
+}
+.btn:hover { background: var(--accent-hover); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn:disabled:hover { background: var(--accent); }
+.btn-outline { background: transparent; color: var(--ink); border-color: var(--line-strong); }
+.btn-outline:hover { background: var(--line-soft); }
+.btn-outline:disabled:hover { background: transparent; }
+.btn-danger { background: transparent; color: var(--error); border-color: var(--error); }
+.btn-danger:hover { background: var(--error-bg); }
+.btn-sm { padding: .5rem .8rem; font-size: .85rem; }
+.btn-block { width: 100%; }
+.btn-spaced { margin-top: 1.5rem; }
+
+/* ---------- Formularios ---------- */
+.field { display: flex; flex-direction: column; gap: .35rem; margin-bottom: 1rem; }
+.field label { font-weight: 600; font-size: .9rem; }
+.hint { font-size: .82rem; color: var(--ink-soft); }
+.input, .select, .textarea {
+  font: inherit; width: 100%; padding: .7rem .8rem;
+  border: 1.5px solid var(--line-strong); border-radius: var(--r-control);
+  background: var(--paper); color: var(--ink); /* más oscuro que el panel para que el campo se distinga */
+}
+.textarea { resize: vertical; min-height: 84px; }
+.input.is-invalid, .select.is-invalid { border-color: var(--error); }
+.field-error { color: var(--error); font-size: .84rem; font-weight: 500; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+
+.alert {
+  padding: .8rem 1rem; margin-bottom: 1rem; font-weight: 500;
+  border: 1.5px solid var(--error); border-radius: var(--r-control);
+  background: var(--error-bg); color: var(--error-ink);
+}
+.alert-info { border-color: var(--ink); background: var(--surface); color: var(--ink); }
+
+/* ---------- Pantallas de acceso (login / registro) ---------- */
+.auth { min-height: 100vh; display: grid; grid-template-columns: minmax(320px, 5fr) 6fr; }
+/* Panel de marca: foto de fondo (sin texto, el nombre lo trae el logo) y el logo arriba.
+   El degradé oscuro de abajo es para que se lea el párrafo sobre la foto.
+   Todo se resuelve acá, sin tocar las pages: el HTML sigue siendo el mismo. */
+.auth-side {
+  background-color: var(--bg-secondary);
+  background-image:
+    linear-gradient(to top, rgba(13, 20, 27, .9) 0%, rgba(13, 20, 27, .55) 14%, rgba(13, 20, 27, 0) 30%),
+    url('/auth-bg.jpg');
+  background-size: cover;
+  background-position: left center;
+  background-repeat: no-repeat;
+  color: var(--ink); padding: 2.5rem 3rem;
+  border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; justify-content: space-between;
+  overflow: hidden;
+}
+/* El logo nuevo ya trae el nombre dibujado. Se esconde el logo viejo y el texto "NutriCoach"
+   (font-size 0: el texto queda en el HTML para los lectores de pantalla) y se dibuja el PNG nuevo.
+   Va con .auth-side adelante para no cambiar el .brand de la barra de navegación. */
+.auth-side .brand { align-self: flex-start; gap: 0; font-size: 0; }
+.auth-side .brand-logo { display: none; }
+.auth-side .brand::before {
+  content: ""; display: block; width: clamp(200px, 20vw, 300px); aspect-ratio: 600 / 330;
+  background: url('/logo-nutricoach.png') center / contain no-repeat;
+}
+.hero-plate { display: none; } /* el plato viejo: lo reemplaza la foto de fondo */
+.auth-side p { max-width: 32ch; font-size: 1.2rem; color: var(--ink); }
+.auth-main {
+  display: flex; align-items: center; justify-content: center; padding: 2rem 1.25rem;
+  /* ola de luz que cruza de izquierda a derecha */
+  background:
+    linear-gradient(110deg,
+      transparent 35%,
+      color-mix(in srgb, var(--color-primary-dark) 55%, transparent) 45%,
+      color-mix(in srgb, var(--accent) 22%, transparent) 50%,
+      color-mix(in srgb, var(--color-primary-dark) 55%, transparent) 55%,
+      transparent 65%),
+    var(--paper);
+  background-size: 300% 100%;
+  animation: auth-wave 14s ease-in-out infinite;
+}
+@keyframes auth-wave {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+.auth-card {
+  width: 100%; max-width: 460px;
+  background: var(--surface-raised);
+  border: 1px solid var(--line); border-radius: 16px;
+  padding: 2.5rem 2.25rem;
+}
+.auth-card h1 { margin-bottom: .4rem; }
+.auth-card .lede { color: var(--ink-soft); margin-bottom: 1.5rem; }
+.auth-switch { margin-top: 1.25rem; text-align: center; color: var(--ink-soft); }
+
+/* ---------- Layout de la app (navbar + contenido) ---------- */
+.topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.topbar-inner {
+  max-width: 1080px; margin: 0 auto; padding: .75rem 1.25rem;
+  display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+}
+.topbar nav { display: flex; gap: .25rem; flex: 1; }
+.nav-link {
+  padding: .5rem .8rem; border-radius: var(--r-control);
+  color: var(--ink-soft); text-decoration: none; font-weight: 500;
+}
+.nav-link:hover { background: var(--line-soft); color: var(--ink); }
+.nav-link.active { background: var(--line-soft); color: var(--ink); font-weight: 600; }
+.user-chip { display: flex; align-items: center; gap: .7rem; font-size: .92rem; }
+
+.badge {
+  padding: .1rem .65rem; border-radius: 999px; font-size: .8rem; font-weight: 600;
+  border: 1.5px solid var(--ink);
+}
+.badge-premium { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.chip {
+  padding: .1rem .65rem; border-radius: 999px; font-size: .8rem; font-weight: 500;
+  background: var(--line-soft); color: var(--ink);
+}
+
+.page { max-width: 1080px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+.page-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;
+}
+.page-head p { margin-top: .3rem; color: var(--ink-soft); }
+
+.panel {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-panel); padding: 1.5rem;
+}
+.panel > h2 { margin-bottom: .3rem; }
+.panel > .muted { margin-bottom: 1rem; }
+.grid-2 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.25rem; margin-bottom: 1.25rem; }
+.split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+/* sin panel lateral, la lista ocupa todo el ancho */
+.split > :only-child { grid-column: 1 / -1; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+
+/* ---------- Macros (color fijo por macro) ---------- */
+.c-kcal { --c: var(--ink); }
+.c-protein { --c: var(--protein); }
+.c-carbs { --c: var(--carbs); }
+.c-fat { --c: var(--fat); }
+
+.macros { display: grid; grid-template-columns: repeat(4, minmax(60px, 1fr)); gap: .6rem; }
+.macros-2 { grid-template-columns: repeat(2, 1fr); gap: 1rem .8rem; }
+.macro { border-top: 3px solid var(--c); padding-top: .35rem; font-size: .8rem; color: var(--ink-soft); }
+.macro b { display: block; font: 700 1.4rem/1.1 var(--font-display); color: var(--ink); }
+
+.legend { display: flex; gap: 1.25rem; flex-wrap: wrap; margin-top: 1rem; font-size: .9rem; }
+.legend span { display: inline-flex; align-items: center; gap: .4rem; }
+.dot { width: .8rem; height: .8rem; border-radius: 50%; background: var(--c); }
+
+/* ---------- Informe de uso: la barra con discos ---------- */
+.usage-count { font: 700 4.2rem/1 var(--font-display); }
+.usage-count small { font-size: 1.3rem; font-weight: 600; color: var(--ink-soft); }
+.barbell { position: relative; display: flex; align-items: center; gap: .6rem; margin: 1.25rem 0 1rem; }
+.barbell::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 8px;
+  transform: translateY(-50%); border-radius: 4px; background: var(--line);
+}
+.slot { position: relative; width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0; }
+.slot-used {
+  background: var(--accent);
+  -webkit-mask: radial-gradient(circle, transparent 0 20%, #000 21%);
+          mask: radial-gradient(circle, transparent 0 20%, #000 21%);
+}
+.slot-free { border: 2px dashed var(--ink-soft); background: var(--surface); }
+
+.plan-list { list-style: none; padding: 0; margin: 1rem 0 1.5rem; display: grid; gap: .55rem; }
+.plan-list li { position: relative; padding-left: 1.4rem; }
+.plan-list li::before {
+  content: ""; position: absolute; left: 0; top: .5em;
+  width: .6rem; height: .6rem; border-radius: 50%; background: var(--accent);
+}
+
+/* ---------- Modal (se superpone a la pagina) ---------- */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 1000;
+  display: grid; place-items: center; padding: 1rem;
+  background: rgba(5, 10, 15, .75);
+}
+.modal { width: 100%; max-width: 440px; max-height: 100%; overflow-y: auto; }
+.modal .plan-list { margin-bottom: 1rem; }
+.modal-warning { font-weight: 600; margin-bottom: 1.25rem; }
+.modal .recipe-actions { justify-content: flex-end; }
+
+.chart-slot {
+  height: 320px; display: grid; place-items: center; text-align: center; padding: 1rem;
+  border: 2px dashed var(--line); border-radius: var(--r-control); color: var(--ink-soft);
+}
+
+/* ---------- Listado de recetas ---------- */
+.filter { display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.filter .field { margin-bottom: 0; min-width: 210px; }
+
+.recipe-list { display: grid; gap: .75rem; list-style: none; margin: 0; padding: 0; }
+.recipe {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 2.4fr) 230px;
+  gap: 1.25rem; align-items: center;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-panel); padding: 1rem 1.25rem;
+}
+.recipe h3 { margin-bottom: .4rem; }
+.recipe-meta { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; }
+.recipe-actions { display: flex; gap: .5rem; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
+.recipe-edit .field { margin-bottom: .6rem; }
+.confirm-text { flex-basis: 100%; text-align: right; font-weight: 600; font-size: .9rem; }
+.pager { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.5rem; }
+
+.empty { text-align: center; padding: 2.5rem 1rem; }
+.empty p { margin: .4rem 0 1.25rem; color: var(--ink-soft); }
+
+/* ---------- Alta de receta ---------- */
+.food-result {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .75rem;
+  align-items: center; padding: .7rem 0; border-bottom: 1px solid var(--line-soft);
+}
+.food-result p:first-child { font-weight: 600; }
+.food-result .hint { margin-top: .1rem; }
+.input-qty { width: 96px; }
+.search-row { display: flex; gap: .6rem; margin-bottom: .5rem; }
+.search-row .input { flex: 1; min-width: 0; }
+
+.table-wrap { position: relative; overflow-x: auto; margin-top: .5rem; }
+.section-sub { margin-top: 1.5rem; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { padding: .6rem .5rem; text-align: left; border-bottom: 1px solid var(--line-soft); }
+th { font-weight: 600; font-size: .82rem; color: var(--ink-soft); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+tfoot td { font-weight: 700; border-bottom: 0; border-top: 2px solid var(--ink); }
+
+/* ---------- Listas con avatar, contador o imagen (entrenadores, clientes, rutinas, categorias) ---------- */
+.item-list { display: grid; gap: .75rem; list-style: none; margin: 0; padding: 0; }
+.item {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: center;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-panel); padding: 1rem 1.25rem;
+}
+.item h3 { margin: 0; }
+.item h3 a { color: inherit; }
+.item .field { margin-bottom: 0; }
+.item-meta {
+  display: flex; gap: .4rem 1rem; flex-wrap: wrap; align-items: center;
+  margin-top: .3rem; font-size: .9rem; color: var(--ink-soft);
+}
+.item-actions { display: flex; gap: .5rem; align-items: center; justify-content: flex-end; flex-wrap: wrap; }
+
+.avatar {
+  width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+  display: grid; place-items: center; background: var(--line); color: var(--ink);
+  font: 700 1.1rem/1 var(--font-display);
+}
+.avatar-lg { width: 72px; height: 72px; font-size: 1.6rem; }
+.avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+
+.count { min-width: 72px; text-align: center; font-size: .78rem; color: var(--ink-soft); }
+.count b { display: block; font: 700 1.9rem/1 var(--font-display); color: var(--ink); }
+.price { font: 700 1.3rem/1 var(--font-display); }
+.current { display: flex; gap: 1.25rem; align-items: center; }
+.photo-row { display: flex; gap: 1.25rem; align-items: flex-end; flex-wrap: wrap; }
+.photo-row .field { flex: 1; min-width: 220px; margin-bottom: 0; }
+
+/* Ejercicios: imagen, series x repeticiones y grilla de tarjetas */
+.thumb {
+  aspect-ratio: 4 / 3; display: grid; place-items: center; overflow: hidden;
+  background: var(--line-soft); border-radius: var(--r-control);
+  color: var(--ink-soft); font-size: .85rem;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb-sm { width: 64px; height: 64px; aspect-ratio: auto; }
+.thumb-lg { width: 120px; }
+.sets { text-align: right; font: 700 1.5rem/1 var(--font-display); }
+.sets small { display: block; margin-top: .25rem; font: 400 .72rem/1.2 var(--font-body); color: var(--ink-soft); }
+
+.ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.ex-card {
+  display: flex; flex-direction: column; gap: .6rem; align-items: flex-start;
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--r-panel); padding: 1rem;
+}
+.ex-card h3 { margin: 0; }
+.ex-card .thumb, .ex-card .field { width: 100%; }
+.ex-card .field { margin-bottom: 0; }
+.ex-card .recipe-actions { margin-top: auto; justify-content: flex-start; }
+
+/* tarjetas vacías mientras carga */
+.skeleton {
+  border: 1px solid var(--line); border-radius: var(--r-panel);
+  background: linear-gradient(90deg, var(--surface) 40%, var(--surface-raised) 50%, var(--surface) 60%);
+  background-size: 300% 100%;
+  animation: skeleton-shine 1.6s ease-in-out infinite;
+}
+.ex-grid .skeleton { height: 340px; }
+.recipe-list .skeleton { height: 110px; }
+.item-list .skeleton { height: 84px; }
+.skeleton { display: flex; flex-direction: column; gap: .75rem; padding: 1.25rem; }
+.skeleton::before, .skeleton::after { content: ""; border-radius: var(--r-control); background: var(--surface-raised); }
+.skeleton::before { height: 1.1rem; width: 55%; }
+.skeleton::after { height: .8rem; width: 35%; }
+.ex-grid .skeleton { padding: 1rem; }
+.ex-grid .skeleton::before { height: 224px; width: 100%; }
+.skeleton-panel { height: 220px; }
+.skeleton-tall { height: 460px; }
+.skeleton-chart { height: 360px; }
+.skeleton-chart::after {
+  flex: 1; width: 100%; border-radius: 0;
+  background: none no-repeat;
+  /* seis barras de distinta altura */
+  background-image:
+    linear-gradient(var(--surface-raised), var(--surface-raised)),
+    linear-gradient(var(--surface-raised), var(--surface-raised)),
+    linear-gradient(var(--surface-raised), var(--surface-raised)),
+    linear-gradient(var(--surface-raised), var(--surface-raised)),
+    linear-gradient(var(--surface-raised), var(--surface-raised)),
+    linear-gradient(var(--surface-raised), var(--surface-raised));
+  background-size: 10% 55%, 10% 85%, 10% 40%, 10% 95%, 10% 65%, 10% 75%;
+  background-position: 0% 100%, 20% 100%, 40% 100%, 60% 100%, 80% 100%, 100% 100%;
+}
+.skeleton-donut { height: 280px; border: 0; align-items: center; justify-content: center; }
+.skeleton-donut::before { display: none; }
+.skeleton-donut::after { width: 200px; height: 200px; border-radius: 50%; background: none; border: 32px solid var(--surface-raised); }
+@keyframes skeleton-shine {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
+
+@media (max-width: 700px) {
+  .item { grid-template-columns: auto minmax(0, 1fr); }
+  .item-actions { grid-column: 1 / -1; justify-content: flex-start; }
+}
+
+/* ---------- Inicio de entrenador / admin: tarjetas de acceso ---------- */
+.hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.hub-card {
+  display: flex; flex-direction: column; gap: .35rem; padding: 1.25rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel);
+  color: var(--ink); text-decoration: none; transition: border-color .15s, transform .15s;
+}
+.hub-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.hub-card p { color: var(--ink-soft); font-size: .92rem; }
+.hub-go { margin-top: auto; padding-top: .75rem; font-weight: 600; }
+.chart-box { max-width: 300px; margin: 1rem auto 0; }
+
+/* ---------- 404 ---------- */
+.notfound { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 2rem; }
+.big404 { display: flex; align-items: center; justify-content: center; gap: .6rem; font: 700 9rem/1 var(--font-display); }
+.plate-zero {
+  width: 7.2rem; height: 7.2rem; border-radius: 50%; background: var(--ink);
+  -webkit-mask: radial-gradient(circle, transparent 0 20%, #000 21%);
+          mask: radial-gradient(circle, transparent 0 20%, #000 21%);
+}
+.notfound p { margin: 1rem 0 1.75rem; color: var(--ink-soft); font-size: 1.1rem; }
+
+/* ---------- Bloques de referencia (no van en la app real) ---------- */
+.ref { margin-top: 3rem; border: 2px dashed var(--ink-soft); border-radius: var(--r-panel); padding: 1.25rem; }
+.ref-title { margin-bottom: 1rem; font-weight: 600; color: var(--ink-soft); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .recipe { grid-template-columns: 1fr; }
+  .grid-2, .split { grid-template-columns: minmax(0, 1fr); }
+  .recipe-actions { justify-content: flex-start; }
+  .confirm-text { text-align: left; }
+}
+@media (max-width: 820px) {
+  .auth { grid-template-columns: 1fr; }
+  /* En celular el panel es una franja con el logo: alta lo justo para que se vea la foto */
+  .auth-side { padding: 1.25rem 1.5rem; min-height: 180px; justify-content: center; }
+  .auth-side p { display: none; }
+  .auth-card { padding: 1.75rem 1.25rem; }
+}
+@media (max-width: 560px) {
+  .form-row { grid-template-columns: 1fr; }
+  .big404 { font-size: 6rem; }
+  .plate-zero { width: 4.8rem; height: 4.8rem; }
+  .food-result { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .auth-main { animation: none; background-position: 50% 0; }
+  .skeleton { animation: none; }
+}
