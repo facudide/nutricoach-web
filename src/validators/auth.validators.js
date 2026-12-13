@@ -12,6 +12,17 @@ export const loginSchema = Joi.object({
     })
 });
 
+// Pantalla "Completá tu perfil" (usuarios que entraron con Google): solo se pide la edad
+export const completeProfileSchema = Joi.object({
+    age: Joi.number().integer().min(0).max(120).required().messages({
+        'number.base': 'La edad debe ser un número.',
+        'number.integer': 'La edad debe ser un número entero.',
+        'number.min': 'La edad no puede ser negativa.',
+        'number.max': 'La edad no puede ser mayor a {#limit}.',
+        'any.required': 'La edad es obligatoria.'
+    })
+});
+
 // Mismas reglas que registerSchema del backend + repeatPassword,
 // que solo existe en el front y se descarta con strip() para que no viaje en el POST.
 export const registerSchema = Joi.object({

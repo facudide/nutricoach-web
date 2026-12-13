@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import RegisterForm from '../components/RegisterForm'
+import GoogleLoginButton from '../components/GoogleLoginButton'
 
 const Register = () => {
     return (
@@ -16,6 +17,8 @@ const Register = () => {
                     <p className="lede">Completá tus datos. Al terminar entrás directo a la app.</p>
 
                     <RegisterForm />
+
+                    <GoogleLoginButton />
 
                     <p className="auth-switch">¿Ya tenés cuenta? <Link to="/">Ingresá</Link></p>
                 </div>

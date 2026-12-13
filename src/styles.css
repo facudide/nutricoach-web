@@ -187,6 +187,12 @@ a { color: var(--ink); text-underline-offset: 3px; text-decoration-thickness: 1p
 }
 .auth-card h1 { margin-bottom: .4rem; }
 .auth-card .lede { color: var(--ink-soft); margin-bottom: 1.5rem; }
+.auth-divider {
+  display: flex; align-items: center; gap: .75rem;
+  margin: 1.25rem 0 1rem; color: var(--ink-soft); font-size: .9rem;
+}
+.auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.google-btn { display: flex; justify-content: center; }
 .auth-switch { margin-top: 1.25rem; text-align: center; color: var(--ink-soft); }
 
 /* ---------- Layout de la app (navbar + contenido) ---------- */

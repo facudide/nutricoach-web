@@ -36,6 +36,7 @@ Proyecto del **Obligatorio de Desarrollo Full Stack** (Universidad ORT Uruguay).
 ## Funcionalidades
 
 **Todos**
+- Login con Google (botón "Continuar con Google"): en el primer ingreso se pide la edad en una pantalla "Completá tu perfil".
 - Registro (con repetir contraseña y login automático) y login. Los botones quedan deshabilitados hasta completar los campos y los errores se muestran en la UI.
 - La sesión se recupera al recargar la página y se cierra sola si el token vence.
 
@@ -78,12 +79,20 @@ Requisitos: Node 20+.
 
 ```bash
 npm install
+cp .env.example .env   # y completá los valores
 npm run dev
 ```
 
 Queda en `http://localhost:5173`.
 
-Por defecto apunta a la API desplegada en Vercel. Para usar un back local, cambiá `baseURL` en [`src/config/api.config.js`](src/config/api.config.js) por `http://localhost:3000/v1`.
+### Variables de entorno
+
+| Variable | Descripción |
+|---|---|
+| `VITE_API_URL` | URL de la API, por ejemplo `http://localhost:3000/v1` |
+| `VITE_GOOGLE_CLIENT_ID` | Client ID de OAuth (tipo Web) de Google Cloud. Si queda vacío, el botón de Google no aparece |
+
+Para el login con Google, en Google Cloud Console hay que crear un *OAuth Client ID* de tipo Web y agregar `http://localhost:5173` (y el dominio de producción) en *Authorized JavaScript origins*. El mismo Client ID va como `GOOGLE_CLIENT_ID` en la API.
 
 ### Otros scripts
 

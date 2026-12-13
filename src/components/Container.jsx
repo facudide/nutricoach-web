@@ -7,6 +7,7 @@ import { setUser, logout } from '../features/auth.slice'
 import { useAxiosInterceptor } from '../hooks/useAxiosInterceptor'
 import Navbar from './Navbar'
 import ErrorAlert from './ErrorAlert'
+import CompleteProfile from './CompleteProfile'
 
 // Layout privado: navbar + la page de la ruta. Antes de mostrarla se asegura de tener al usuario cargado
 const Container = () => {
@@ -47,6 +48,11 @@ const Container = () => {
                     : <p className="muted">Cargando tu sesión...</p>}
             </main>
         )
+    }
+
+    // cuenta creada con Google: falta la edad, no se muestra la app hasta completarla
+    if (user.role === 'client' && (user.age === undefined || user.age === null)) {
+        return <CompleteProfile onLogout={handleLogout} />
     }
 
     return (

@@ -2,7 +2,8 @@ import axios from 'axios';
 
 
 export const api = axios.create({
-    baseURL: 'https://obligatorio-full-stack-back-end.vercel.app/v1'
+    // en local: VITE_API_URL=http://localhost:3000/v1 (ver .env.example)
+    baseURL: import.meta.env.VITE_API_URL || 'https://obligatorio-full-stack-back-end.vercel.app/v1'
 });
 
 // Todas las rutas privadas del back piden Authorization: Bearer <token>
